@@ -1,0 +1,60 @@
+// Needs a freebase.cloud account (free, no card): https://freebase.cloud
+// schema.prisma — the bookshelf, described for Prisma.
+//
+//   npm i -D prisma && npm i @prisma/client
+//   echo 'DATABASE_URL="postgresql://user:pw@host:5432/appdb?sslmode=require"' > .env
+//   npx prisma db push          # create the tables
+//   npx prisma studio           # browse them
+//
+// `prisma db push` is the right command for a scratch instance: it applies the
+// schema without generating migration files. Use `prisma migrate dev` once the
+// database holds anything you would be annoyed to lose.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Shelf {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  books     Book[]
+
+  @@map("shelves")
+}
+
+model Book {
+  id        Int              @id @default(autoincrement())
+  shelfId   Int              @map("shelf_id")
+  isbn13    String?          @unique @db.Char(13)
+  title     String           @db.Text
+  author    String           @db.Text
+  pageCount Int?             @map("page_count")
+  finished  Boolean          @default(false)
+  details   Json             @default("{}") @db.JsonB
+  addedAt   DateTime         @default(now()) @map("added_at") @db.Timestamptz(6)
+
+  shelf     Shelf            @relation(fields: [shelfId], references: [id], onDelete: Cascade)
+  sessions  ReadingSession[]
+
+  @@index([shelfId], map: "books_shelf_idx")
+  @@map("books")
+}
+
+model ReadingSession {
+  id        Int      @id @default(autoincrement())
+  bookId    Int      @map("book_id")
+  readOn    DateTime @default(now()) @map("read_on") @db.Date
+  pagesRead Int      @map("pages_read")
+  minutes   Int?
+
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([bookId, readOn], map: "sessions_book_idx")
+  @@map("reading_sessions")
+}

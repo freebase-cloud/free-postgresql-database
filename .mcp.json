@@ -1,0 +1,15 @@
+{
+  "$comment": [
+    "Project-scoped MCP configuration for Claude Code.",
+    "Replace YOUR_TOKEN with the value from Settings -> MCP -> New Token.",
+    "The token is carried in the URL path, so no Authorization header is needed.",
+    "The 'type' field is required: a url entry without it is rejected.",
+    "Commit this file only if the token is a throwaway; otherwise keep it local."
+  ],
+  "mcpServers": {
+    "bookshelf": {
+      "type": "http",
+      "url": "https://freebase.cloud/api/mcp/YOUR_TOKEN"
+    }
+  }
+}

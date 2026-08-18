@@ -1,0 +1,19 @@
+# GitHub repo metadata for freebase-cloud/free-postgresql-database
+
+DESCRIPTION (About field / Google title tag):
+Free PostgreSQL database — get a Postgres 16 instance with no credit card and a real connection string
+
+HOMEPAGE:
+https://freebase.cloud
+
+TOPICS (10):
+postgresql
+postgres
+free
+free-database
+cloud-database
+psql
+sql
+dbaas
+free-tier
+developer-tools
